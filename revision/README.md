@@ -44,8 +44,8 @@ cfDNA (`cfdna/notebook/`):
 | `cfdna_taskspecific_benchmark.ipynb` | `cfdna_taskspecific_main` (main-figure panel) |
 | `cfdna_hybrid_emb_bin.ipynb` | `cfdna_hybrid_emb_bin_auc` |
 | `cfdna_loco_nocristiano.ipynb` | `cfdna_loco_nocristiano_specific_vs_loco` |
-| `cfdna_nocristiano_paired.ipynb` | `cfdna_nocristiano_delta_forest` (a), `cfdna_nocristiano_auc_bars` (b): Cristiano-free vs released encoder, 10k fragments (2.M1 Supp. Fig.) |
-| `cfdna_nocristiano_fig5.ipynb` | `cfdna_nocristiano_pan_cancer_roc` (Fig. 5b), `cfdna_nocristiano_per_cancer_auc` (Fig. 5c), `cfdna_nocristiano_ctdna_logit_forest` (Fig. 5g): Cristiano-free encoder, 10k fragments (2.M1) |
+| `cfdna_nocristiano_paired.ipynb` | `cfdna_nocristiano_delta_forest` (a), `cfdna_nocristiano_auc_bars` (b): Cristiano-free vs released encoder, 100k fragments (2.M1; Fig. 5i, 5h) |
+| `cfdna_nocristiano_fig5.ipynb` | `cfdna_nocristiano_pan_cancer_roc` (Fig. 5b), `cfdna_nocristiano_per_cancer_auc` (Fig. 5c), `cfdna_nocristiano_ctdna_logit_forest` (Fig. 5g): Cristiano-free encoder, 100k fragments (2.M1) |
 | `cfdna_pretraining_ablations.ipynb` | `cfdna_pretraining_ablations`: controlled pretraining ablations (no [CUT], equal [CUT] masking, no flank, no modality token), a input schematic, b ΔAUC vs full model (linear SVM + MIL), c single readouts (2.M5 Supp. Fig.) |
 | `cfdna_kidney_length_matching.ipynb` | `cfdna_kidney_length_matching_bin_fusions` (Fig. 6e variant) |
 | `cfdna_kidney_coordinate_baselines.ipynb` | `cfdna_kidney_coordinate_baselines_depth` (Supp. Fig. X) |
