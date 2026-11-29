@@ -238,7 +238,10 @@ Eleven more figures are new here and have no original to compare against:
   main-figure width from the same data and row order; the response-size
   versions are no longer kept here. The scIB chart names its two LEAF-1 rows
   LEAF-1 (the original called them "classifier probs") and draws them in
-  LEAF-1 blue, so the coordinate bins move from blue to grey.
+  LEAF-1 blue, so the coordinate bins move from blue to grey. The 300 kb and
+  100 kb coordinate binnings are not drawn (bins that wide are not a meaningful
+  resolution for DNA accessibility), leaving five representations, and the UMAP
+  titles carry cell-type ASW instead of ARI.
 * `scatac_grouped_cv_auc`. It replaces `../output/scatac/donor_cv/atlas_cv_auc.png`
   and `dryad_cv_auc.png` with one two-panel supplementary figure: each cohort's
   agreement scatter, the AUC-change panels dropped. The atlas panel is coloured
