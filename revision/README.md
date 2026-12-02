@@ -41,7 +41,7 @@ cfDNA (`cfdna/notebook/`):
 |---|---|
 | `cfdna_epithelial_contribution.ipynb` | `cfdna_epithelial_marker_percentiles`, `cfdna_epithelial_celltype_ora` |
 | `cfdna_mil_vs_lr.ipynb` | `cfdna_mil_vs_lr_delta` |
-| `cfdna_taskspecific_benchmark.ipynb` | `cfdna_taskspecific_main` (main-figure panel) |
+| `cfdna_taskspecific_benchmark.ipynb` | `cfdna_taskspecific_main` (main-figure panel), `cfdna_binning_taskspecific_main` (revised Fig. 4b) |
 | `cfdna_hybrid_emb_bin.ipynb` | `cfdna_hybrid_emb_bin_auc` |
 | `cfdna_loco_nocristiano.ipynb` | `cfdna_loco_nocristiano_specific_vs_loco` |
 | `cfdna_nocristiano_paired.ipynb` | `cfdna_nocristiano_delta_forest` (a), `cfdna_nocristiano_auc_bars` (b): Cristiano-free vs released encoder, 100k fragments (2.M1; Fig. 5i, 5h) |
@@ -64,8 +64,8 @@ scATAC (`scatac/notebook/`):
 | `scatac_atlas_representation_comparison.ipynb` | `scatac_atlas_umap_panel_by_category_supp`, `scatac_atlas_scib_summary_supp` (1,000 fragments); `scatac_atlas_fulldepth_umap_panel_by_category_supp`, `scatac_atlas_fulldepth_scib_summary_supp` (full depth) |
 | `scatac_gse129785_validation.ipynb` | `scatac_gse129785_umap_panel_by_celltype_main`, `scatac_gse129785_scib_summary_main` (main-figure size) |
 | `scatac_ccre_fragment_ablation.ipynb` | `scatac_ccre_fragment_ablation` |
-| `scatac_hybrid_emb_bin.ipynb` | `scatac_hybrid_emb_bin_auc` |
-| `supp_scatac_embedding_vs_binning_resolution.ipynb` | `scatac_embedding_vs_binning_resolution` (Supp. Fig. 4, revised) |
+| `scatac_hybrid_emb_bin.ipynb` | `scatac_hybrid_emb_bin_auc` (30 and 10 kb) |
+| `supp_scatac_embedding_vs_binning_resolution.ipynb` | `scatac_embedding_vs_binning_resolution` (Supp. Fig. 4, revised; 30 and 10 kb) |
 | `scatac_motif_fire_vs_homer.ipynb` | `scatac_motif_fire_vs_homer` |
 | `scatac_dnalm_baselines.ipynb` | `scatac_dnalm_delta_auc`: LEAF-1 vs external DNA LMs and k-mer baselines on 1,000 atlas cells, biosample-grouped vs cell-level CV (3.M5 Supp. Fig.; Ali's figure) |
 
@@ -133,10 +133,14 @@ column of `NOTEBOOK_PROVENANCE.tsv`:
 * `scatac_atlas_*_supp` and `scatac_atlas_fulldepth_*_supp` -- the atlas UMAP
   and scIB panels at 1,000 fragments and at full depth, redrawn at 180 mm from
   `../output/scatac/umap_comp/summary/{panel_allbins_classifier_probabilities,
-  scib_matched_classifier_probabilities}{,_fulldepth}*.png`: UMAPs as two rows of
-  four with the legend in the eighth slot, wrapped titles; scIB rows named and
-  coloured LEAF-1 (were "classifier probs"), coordinate bins grey, legend above,
-  cross-donor kNN purity dropped. Same coordinates, metric values and row order.
+  scib_matched_classifier_probabilities}{,_fulldepth}*.png`: UMAPs as one row of
+  five with the category legend as a strip beneath, wrapped titles, cell-type ASW in the
+  titles instead of ARI; scIB rows named and coloured LEAF-1 (were "classifier
+  probs"), coordinate bins grey, legend above, cross-donor kNN purity dropped.
+  The 300 kb and 100 kb coordinate binnings are not drawn in either panel (bins
+  that wide are not a meaningful resolution for DNA accessibility), leaving five
+  representations, as for GSE129785. Same coordinates and metric values; scIB
+  rows still sorted by ARI.
   The response-size versions are no longer kept here.
 
 * `cfdna_kidney_length_ablation_depth` -- Supp. Fig. Y, redrawn because its plot
@@ -157,9 +161,12 @@ column of `NOTEBOOK_PROVENANCE.tsv`:
 * `scatac_hybrid_emb_bin_auc` -- redrawn from
   `../output/scatac/scatac_hybrid_emb_bin/hybrid_scatac_scatter_supp.png` in
   the published Supplementary Figure 4's code and size (5.2 in square, 5-6 pt
-  text, per-panel limits of data range +/- 0.02). Points take Okabe-Ito blue and
-  vermillion (originally another blue and orange). Same 102 cell types, values,
-  panel order and bin-size labels.
+  text, per-panel limits of data range +/- 0.02). Same 102 cell types and
+  values. Only the 30 kb and 10 kb panels are drawn (a-b, one row, 5.2 x 2.6
+  in), and the 300 kb and 100 kb runs are left out. Their rows are still in
+  `scatac_hybrid_emb_bin_per_task.csv` and `_summary.csv`. At 30 kb and 10 kb
+  the bins alone never beat the embedding, so the bins-win colour (Okabe-Ito
+  vermillion) and its legend drop out and every point is LEAF-1 blue.
 
 * `scatac_embedding_vs_binning_resolution` -- Supp. Fig. 4, revised. The
   published notebook (leaf-1-figures, same name) plotted the pooled
@@ -167,11 +174,14 @@ column of `NOTEBOOK_PROVENANCE.tsv`:
   `scatac_leaf1_vs_binning_auc.csv`) against the mean of the five per-fold
   binning AUCs. Both axes are now the per-fold mean from
   `scatac_coordinate_binning_auc_by_fold.csv`, the table and reduction of the
-  main-figure panel `scatac_leaf1_vs_coordinate_binning`, so panel c matches it
-  point for point. LEAF-1 mean AUC 0.930 -> 0.935; embedding higher in 61, 92,
-  102, 102 of 102 cell types at 300, 100, 30, 10 kb (was 58, 87, 101, 102).
-  Per-panel limits (data range +/- 0.02) as published; tick labels now two
-  decimals on every panel (panel d had one). At merge,
+  main-figure panel `scatac_leaf1_vs_coordinate_binning`, so panel a matches it
+  point for point. Only the 30 kb and 10 kb panels are drawn (a-b, one row,
+  5.2 x 2.6 in). The published 300 kb and 100 kb panels are dropped, and their
+  rows (`Bin 10k`, `Bin 30k`) are still in the source table. LEAF-1 mean AUC
+  0.930 -> 0.935. The embedding is higher in 102 of 102 cell types at both
+  30 and 10 kb (was 101 and 102). Per-panel limits (data range +/- 0.02) are as
+  published. Tick labels now have two decimals on every panel; the published
+  10 kb panel had one. At merge,
   `scatac_leaf1_vs_binning_auc.csv` has no other reader and can be dropped.
 
 * `cfdna_hybrid_emb_bin_auc` -- redrawn for the supplement from
@@ -233,6 +243,17 @@ Eleven more figures are new here and have no original to compare against:
   `../output/cfdna/taskspecific/cfdna_taskspecific_benchmark.png`, drawn with
   Fig. 4c's code; y axis from 0.4 because one EMIT task sits at 0.458. The
   seven-bar response version is no longer kept here.
+* `cfdna_binning_taskspecific_main`. Revised Fig. 4b: the published
+  `cfdna_binning_delfi_benchmark` panel (14 cfDNA tasks, BCa 95% CIs) plus
+  End-motif, EMIT and GALYFRE, sorted by mean AUC. DELFI is grouped with them as
+  a task-specific method, and all four take DELFI's published colour. Styled after the
+  assembled Fig. 4b, not the notebook original: vertical labels, no value labels,
+  no legend, solid 0.5 line. The axes box is 49 x 47 mm, which keeps the
+  assembled panel's bar width. Per-task AUCs come from the same staged table as
+  `cfdna_taskspecific_main`, so the published 4-decimal LEAF-1 values differ by
+  <5e-5. Should replace main's `cfdna_binning_delfi_benchmark` at finalization.
+  The end-motif baseline is labelled "End-motif" (was "End-motif 4-mer") in both
+  task-specific panels.
 * The two GSE129785 panels (`scatac_gse129785_*_main`). They redraw the
   reviewer-response panels in `../output/scatac/ext_gse129785/` at 180 mm
   main-figure width from the same data and row order; the response-size
