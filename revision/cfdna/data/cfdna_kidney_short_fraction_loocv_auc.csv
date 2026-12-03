@@ -1,0 +1,6 @@
+metric,value
+AUC_LOOCV,0.9090909090909092
+AUC_LOOCV_ci95_low,0.7272727272727273
+AUC_LOOCV_ci95_high,1.0
+ci_method,stratified_hierarchical_percentile; 2000 iterations; seed 20260901; 200 fragment repeats
+MannWhitneyU_p_two_sided,0.0006464124111182935

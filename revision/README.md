@@ -47,9 +47,9 @@ cfDNA (`cfdna/notebook/`):
 | `cfdna_nocristiano_paired.ipynb` | `cfdna_nocristiano_delta_forest` (a), `cfdna_nocristiano_auc_bars` (b): Cristiano-free vs released encoder, 100k fragments (2.M1; Fig. 5i, 5h) |
 | `cfdna_nocristiano_fig5.ipynb` | `cfdna_nocristiano_pan_cancer_roc` (Fig. 5b), `cfdna_nocristiano_per_cancer_auc` (Fig. 5c), `cfdna_nocristiano_ctdna_logit_forest` (Fig. 5g): Cristiano-free encoder, 100k fragments (2.M1) |
 | `cfdna_pretraining_ablations.ipynb` | `cfdna_pretraining_ablations`: controlled pretraining ablations (no [CUT], equal [CUT] masking, no flank, no modality token), a input schematic, b ΔAUC vs full model (linear SVM + MIL), c single readouts (2.M5 Supp. Fig.) |
-| `cfdna_kidney_length_matching.ipynb` | `cfdna_kidney_length_matching_bin_fusions` (Fig. 6e variant) |
 | `cfdna_kidney_coordinate_baselines.ipynb` | `cfdna_kidney_coordinate_baselines_depth` (Supp. Fig. X) |
-| `cfdna_kidney_length_ablation.ipynb` | `cfdna_kidney_length_ablation_depth` (Supp. Fig. Y) |
+| `cfdna_kidney_fragment_length_and_length_ablation.ipynb` | `cfdna_kidney_fragment_length_and_length_ablation` (Supp. Fig. 30): a fragment-length histogram, b fraction < 150 bp, c LOOCV logistic regression on the fraction < 150 bp, d-f length-matching ablation of LEAF-1, DELFI and fragment length |
+| `cfdna_kidney_fig6.ipynb` | Fig. 6 (revised), kidney cohort, 6 healthy vs 11 ccRCC: `cfdna_kidney_fig6a_ichorcna` (ichorCNA copy number per sample), `cfdna_kidney_fig6b_roc` (LEAF-1 ROC), `cfdna_kidney_fig6c_pr` (LEAF-1 PR), `cfdna_kidney_fig6d_length_matching` (frozen models before and after fragment-length matching, 100k fragments, with bin fusions; was `cfdna_kidney_length_matching_bin_fusions`), and `cfdna_kidney_fig6_combined` (a-d on one page, same drawing functions) |
 | `cfdna_kidney_zeroshot.ipynb` | `cfdna_kidney_zeroshot_auc_extended`: zero-shot AUC on the kidney cohort for 8 sequence representations (mean pool + linear SVM and the identical 10k-bag MIL), coordinate binning at 6 widths and 5 task-specific methods (Fig. 6c-e comment) |
 | `cfdna_fragment_subsampling_seeds.ipynb` | `cfdna_fragment_subsampling_seeds` (Fig. 5d), `cfdna_fragment_efficiency_seeds` (Fig. 5e), `cfdna_subsampling_seeds_vs_healthy`, `cfdna_subsampling_seeds_vs_other` (Supp. Figs 12-13), `cfdna_subsampling_variability` (new Supp. Fig.), `cfdna_subsampling_seeds_table` (Supp. Table) |
 | `cfdna_dnalm_baselines.ipynb` | `cfdna_kmer_lm_delta_auc`, `cfdna_external_lm_model_size` |
@@ -143,11 +143,27 @@ column of `NOTEBOOK_PROVENANCE.tsv`:
   rows still sorted by ARI.
   The response-size versions are no longer kept here.
 
-* `cfdna_kidney_length_ablation_depth` -- Supp. Fig. Y, redrawn because its plot
-  script is on the rrg-hsn cluster. Its values are the LEAF-1, DELFI and
-  fragment-length rows of the table Fig. 6e reads, identical to the source
-  plot's own table. Same colours and line styles; "LEAF1" spelt LEAF-1; title
-  and subtitle moved to the legend; panel letters a-c; 180 mm wide (was 189 mm).
+* Kidney cohort, 17 samples (2026-12-03). `cfdna_kidney_fig6*`,
+  `cfdna_kidney_coordinate_baselines_depth` and
+  `cfdna_kidney_fragment_length_and_length_ablation` use 6 healthy and 11 ccRCC
+  samples: the 12 original samples plus 5 batch2 ccRCC samples (Genome Centre BAM).
+  Same frozen models and code; the 12 original samples keep their bootstrap draws.
+  Length-matching targets are recomputed from the 17 samples. The coordinate
+  baselines (panel a) also draw the
+  LEAF-1 mean embedding + fragment length model (`length_mean_embedding`).
+  Fragment-length inputs use the public IDs of the binning and ichorCNA tables
+  (batch2: PID004, PID018, PID042-PID044).
+  Fig. 6 (`cfdna_kidney_fig6.ipynb`) reads `kidney_predictions_anonymized.csv` (b, c),
+  `ichorcna_{depth,segments}_for_plot.tsv` (a) and
+  `cfdna_kidney_length_matching_depth_summary.csv` (d). Panel d replaces the earlier
+  LEAF-1-vs-binning panel. `cfdna_leaf1_vs_binning_predictions.csv` (17 samples) is
+  not read here; it is kept for the main repository's
+  `kidney_zeroshot_leaf1_vs_binning_auc`. These tables keep the main repository's
+  names and columns (plus a `batch` column), and the 12 batch1 rows are the
+  repository rows unchanged. On merge they replace the 12-sample tables, so the
+  repository's per-panel notebooks (`kidney_zeroshot`,
+  `kidney_zeroshot_leaf1_vs_binning_auc`, `cfdna_ichorcna_genomewide`) then read the
+  17-sample data. Batch2 IDs in the prediction table are `KIDNEY_07`-`KIDNEY_11`.
 
 * `cfdna_kidney_coordinate_baselines_depth` -- Supp. Fig. X, redrawn from the
   bootstrap run's `condition_metrics.csv` (per-bag AUCs, the lines) and
