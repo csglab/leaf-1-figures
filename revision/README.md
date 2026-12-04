@@ -39,7 +39,7 @@ cfDNA (`cfdna/notebook/`):
 
 | Notebook | Outputs |
 |---|---|
-| `cfdna_epithelial_contribution.ipynb` | `cfdna_epithelial_marker_percentiles`, `cfdna_epithelial_celltype_ora` |
+| `cfdna_epithelial_contribution.ipynb` | `cfdna_epithelial_marker_percentiles`, `cfdna_epithelial_celltype_ora`; `cfdna_epithelial_markers_ora_combined` (a beside b in one figure) |
 | `cfdna_mil_vs_lr.ipynb` | `cfdna_mil_vs_lr_delta` |
 | `cfdna_taskspecific_benchmark.ipynb` | `cfdna_taskspecific_main` (main-figure panel), `cfdna_binning_taskspecific_main` (revised Fig. 4b) |
 | `cfdna_hybrid_emb_bin.ipynb` | `cfdna_hybrid_emb_bin_auc` |
@@ -61,13 +61,13 @@ scATAC (`scatac/notebook/`):
 |---|---|
 | `scatac_atlas_grouped_cv.ipynb` | `scatac_grouped_cv_auc` (a, Zhang atlas; b, Becker 2023) |
 | `scatac_leaf1_vs_snapatac_auc.ipynb` | `scatac_leaf1_vs_snapatac_auc`, `scatac_leaf1_vs_snapatac_auc_ntissues` |
-| `scatac_atlas_representation_comparison.ipynb` | `scatac_atlas_umap_panel_by_category_supp`, `scatac_atlas_scib_summary_supp` (1,000 fragments); `scatac_atlas_fulldepth_umap_panel_by_category_supp`, `scatac_atlas_fulldepth_scib_summary_supp` (full depth) |
-| `scatac_gse129785_validation.ipynb` | `scatac_gse129785_umap_panel_by_celltype_main`, `scatac_gse129785_scib_summary_main` (main-figure size) |
+| `scatac_atlas_representation_comparison.ipynb` | `scatac_atlas_umap_panel_by_category_supp`, `scatac_atlas_scib_summary_supp` (1,000 fragments); `scatac_atlas_fulldepth_umap_panel_by_category_supp`, `scatac_atlas_fulldepth_scib_summary_supp` (full depth); `scatac_atlas_umap_scib_combined_supp`, `scatac_atlas_fulldepth_umap_scib_combined_supp` (UMAP a over scIB b in one figure) |
+| `scatac_gse129785_validation.ipynb` | `scatac_gse129785_umap_panel_by_celltype_main`, `scatac_gse129785_scib_summary_main` (main-figure size); `scatac_gse129785_umap_scib_combined_main` (UMAP a over scIB b in one figure) |
 | `scatac_ccre_fragment_ablation.ipynb` | `scatac_ccre_fragment_ablation` |
 | `scatac_hybrid_emb_bin.ipynb` | `scatac_hybrid_emb_bin_auc` (30 and 10 kb) |
 | `supp_scatac_embedding_vs_binning_resolution.ipynb` | `scatac_embedding_vs_binning_resolution` (Supp. Fig. 4, revised; 30 and 10 kb) |
 | `scatac_motif_fire_vs_homer.ipynb` | `scatac_motif_fire_vs_homer` |
-| `scatac_dnalm_baselines.ipynb` | `scatac_dnalm_delta_auc`: LEAF-1 vs external DNA LMs and k-mer baselines on 1,000 atlas cells, biosample-grouped vs cell-level CV (3.M5 Supp. Fig.; Ali's figure) |
+| `scatac_dnalm_baselines.ipynb` | `scatac_dnalm_delta_auc`: LEAF-1 vs external DNA LMs on 1,000 atlas cells (k-mer rows in the TSV, not drawn), biosample-grouped vs cell-level CV (3.M5 Supp. Fig.; Ali's figure) |
 
 TCGA (`tcga/notebook/`):
 
