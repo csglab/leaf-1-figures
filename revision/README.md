@@ -51,7 +51,7 @@ cfDNA (`cfdna/notebook/`):
 | `cfdna_kidney_fragment_length_and_length_ablation.ipynb` | `cfdna_kidney_fragment_length_and_length_ablation` (Supp. Fig. 30): a fragment-length histogram, b fraction < 150 bp, c LOOCV logistic regression on the fraction < 150 bp, d-f length-matching ablation of LEAF-1, DELFI and fragment length |
 | `cfdna_kidney_fig6.ipynb` | Fig. 6 (revised), kidney cohort, 6 healthy vs 11 ccRCC: `cfdna_kidney_fig6a_ichorcna` (ichorCNA copy number per sample), `cfdna_kidney_fig6b_roc` (LEAF-1 ROC), `cfdna_kidney_fig6c_pr` (LEAF-1 PR), `cfdna_kidney_fig6d_length_matching` (frozen models before and after fragment-length matching, 100k fragments, with bin fusions; was `cfdna_kidney_length_matching_bin_fusions`), and `cfdna_kidney_fig6_combined` (a-d on one page, same drawing functions) |
 | `cfdna_kidney_zeroshot.ipynb` | `cfdna_kidney_zeroshot_auc_extended`: zero-shot AUC on the kidney cohort for 8 sequence representations (mean pool + linear SVM and the identical 10k-bag MIL), coordinate binning at 6 widths and 5 task-specific methods (Fig. 6c-e comment) |
-| `cfdna_fragment_subsampling_seeds.ipynb` | `cfdna_fragment_subsampling_seeds` (Fig. 5d), `cfdna_fragment_efficiency_seeds` (Fig. 5e), `cfdna_subsampling_seeds_vs_healthy`, `cfdna_subsampling_seeds_vs_other` (Supp. Figs 12-13), `cfdna_subsampling_variability` (new Supp. Fig.), `cfdna_subsampling_seeds_table` (Supp. Table) |
+| `cfdna_fragment_subsampling_seeds.ipynb` | `cfdna_fragment_subsampling_seeds` (Fig. 5d, with a full-depth DELFI reference line), `cfdna_fragment_efficiency_seeds` (Fig. 5e), `cfdna_subsampling_seeds_vs_healthy`, `cfdna_subsampling_seeds_vs_other` (Supp. Figs 12-13), `cfdna_subsampling_variability` (new Supp. Fig.), `cfdna_subsampling_seeds_table` (Supp. Table) |
 | `cfdna_dnalm_baselines.ipynb` | `cfdna_kmer_lm_delta_auc`, `cfdna_external_lm_model_size` |
 | `cfdna_ctdna_bin_auc.ipynb` | `cfdna_ctdna_bin_auc_breast` |
 
@@ -243,6 +243,12 @@ Eleven more figures are new here and have no original to compare against:
   fragment subsamples per depth (4 seeds) instead of seed 42's 10. Bands are the
   BCa CI over 200 fold x subsample AUCs (published: 50); "Embedding" is named
   LEAF-1. The published values are exactly seed 42 of the new table.
+  Fig. 5d also draws a dotted line for DELFI at full sequencing depth (AUC
+  0.905, the mean of the five fold AUCs; same 538 samples and folds; mean 41.5M
+  fragments/sample), read from `cfdna_fulldepth_delfi_auc.csv`, which
+  `../cfdna_full_depth_delfi/stage_fulldepth_delfi_auc.py` stages from that
+  run's out-of-fold predictions. Its row is appended to the panel's source-data
+  TSV (`fragment_count` = mean fragments/sample).
 * `cfdna_subsampling_variability`, a new supplementary figure from the same table:
   spread across the 40 subsamples (a, pan-cancer AUC; b, paired gain over Bin +
   Length), on Fig. 5d's linear axis extended down to 100 fragments. The Fig. 5e

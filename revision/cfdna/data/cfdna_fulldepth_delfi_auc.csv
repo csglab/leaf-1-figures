@@ -1,0 +1,6 @@
+target,method,fold,n_test,auc,n_samples,mean_fragments_per_sample
+cancer_vs_healthy,DELFI (full depth),0,108,0.92513736263736257,538,41471243.221189588
+cancer_vs_healthy,DELFI (full depth),1,108,0.87637362637362637,538,41471243.221189588
+cancer_vs_healthy,DELFI (full depth),2,108,0.89869505494505497,538,41471243.221189588
+cancer_vs_healthy,DELFI (full depth),3,107,0.93356643356643354,538,41471243.221189588
+cancer_vs_healthy,DELFI (full depth),4,107,0.89300699300699304,538,41471243.221189588
