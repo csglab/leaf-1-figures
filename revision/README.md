@@ -59,7 +59,7 @@ scATAC (`scatac/notebook/`):
 
 | Notebook | Outputs |
 |---|---|
-| `scatac_atlas_grouped_cv.ipynb` | `scatac_grouped_cv_auc` (a, Zhang atlas; b, Becker 2023) |
+| `scatac_atlas_grouped_cv.ipynb` | `scatac_grouped_cv_auc` (Becker 2023, donor-grouped vs random 5-fold CV; single panel since 2026-12-05) |
 | `scatac_leaf1_vs_snapatac_auc.ipynb` | `scatac_leaf1_vs_snapatac_auc`, `scatac_leaf1_vs_snapatac_auc_ntissues` |
 | `scatac_atlas_representation_comparison.ipynb` | `scatac_atlas_umap_panel_by_category_supp`, `scatac_atlas_scib_summary_supp` (1,000 fragments); `scatac_atlas_fulldepth_umap_panel_by_category_supp`, `scatac_atlas_fulldepth_scib_summary_supp` (full depth); `scatac_atlas_umap_scib_combined_supp`, `scatac_atlas_fulldepth_umap_scib_combined_supp` (UMAP a over scIB b in one figure) |
 | `scatac_gse129785_validation.ipynb` | `scatac_gse129785_umap_panel_by_celltype_main`, `scatac_gse129785_scib_summary_main` (main-figure size); `scatac_gse129785_umap_scib_combined_main` (UMAP a over scIB b in one figure) |
@@ -291,6 +291,11 @@ Eleven more figures are new here and have no original to compare against:
   by the share of a type's cells in its largest CV group instead of by donor
   resolution (Spearman rho with the AUC change -0.62, against +0.40 for the
   number of groups the old second panel plotted). Every AUC is unchanged.
+  2026-12-05: reduced to the Becker 2023 panel only (the Zhang atlas panel a
+  removed; its table stays staged). "Leave-donor-out" was renamed to
+  "donor-grouped 5-fold CV": GroupKFold(5) over 6 donors, so one fold holds
+  out two donors (B006, B009). That is not leave-one-donor-out. The TSV now
+  holds only the 43 Becker rows; the values are unchanged.
 
 Fonts. Every panel uses leaf-1-figures' font order (Arial, DejaVu Sans,
 Helvetica, Liberation Sans). Arial is not installed on this server, so PNG and
