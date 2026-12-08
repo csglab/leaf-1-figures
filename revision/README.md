@@ -50,7 +50,7 @@ cfDNA (`cfdna/notebook/`):
 | `cfdna_kidney_coordinate_baselines.ipynb` | `cfdna_kidney_coordinate_baselines_depth` (Supp. Fig. X) |
 | `cfdna_kidney_fragment_length_and_length_ablation.ipynb` | `cfdna_kidney_fragment_length_and_length_ablation` (Supp. Fig. 30): a fragment-length histogram, b fraction < 150 bp, c LOOCV logistic regression on the fraction < 150 bp, d-f length-matching ablation of LEAF-1, DELFI and fragment length |
 | `cfdna_kidney_fig6.ipynb` | Fig. 6 (revised), kidney cohort, 6 healthy vs 11 ccRCC: `cfdna_kidney_fig6a_ichorcna` (ichorCNA copy number per sample), `cfdna_kidney_fig6b_roc` (LEAF-1 ROC), `cfdna_kidney_fig6c_pr` (LEAF-1 PR), `cfdna_kidney_fig6d_length_matching` (frozen models before and after fragment-length matching, 100k fragments, with bin fusions; was `cfdna_kidney_length_matching_bin_fusions`), and `cfdna_kidney_fig6_combined` (a-d on one page, same drawing functions) |
-| `cfdna_kidney_zeroshot.ipynb` | `cfdna_kidney_zeroshot_auc_extended`: zero-shot AUC on the kidney cohort for 8 sequence representations (mean pool + linear SVM and the identical 10k-bag MIL), coordinate binning at 6 widths and 5 task-specific methods (Fig. 6c-e comment) |
+| `cfdna_kidney_zeroshot.ipynb` | `cfdna_kidney_zeroshot_auc_extended`: zero-shot AUC on the kidney cohort (17 samples: 6 healthy, 11 kidney cancer) for 8 sequence representations (mean pool + linear SVM and the identical 10k-bag MIL), coordinate binning at 6 widths and 5 task-specific methods (Fig. 6c-e comment) |
 | `cfdna_fragment_subsampling_seeds.ipynb` | `cfdna_fragment_subsampling_seeds` (Fig. 5d, with a full-depth DELFI reference line), `cfdna_fragment_efficiency_seeds` (Fig. 5e), `cfdna_subsampling_seeds_vs_healthy`, `cfdna_subsampling_seeds_vs_other` (Supp. Figs 12-13), `cfdna_subsampling_variability` (new Supp. Fig.), `cfdna_subsampling_seeds_table` (Supp. Table) |
 | `cfdna_dnalm_baselines.ipynb` | `cfdna_kmer_lm_delta_auc`, `cfdna_external_lm_model_size` |
 | `cfdna_ctdna_bin_auc.ipynb` | `cfdna_ctdna_bin_auc_breast` |
@@ -144,8 +144,9 @@ column of `NOTEBOOK_PROVENANCE.tsv`:
   The response-size versions are no longer kept here.
 
 * Kidney cohort, 17 samples (2026-12-03). `cfdna_kidney_fig6*`,
-  `cfdna_kidney_coordinate_baselines_depth` and
-  `cfdna_kidney_fragment_length_and_length_ablation` use 6 healthy and 11 ccRCC
+  `cfdna_kidney_coordinate_baselines_depth`,
+  `cfdna_kidney_fragment_length_and_length_ablation` and (since 2026-12-08)
+  `cfdna_kidney_zeroshot_auc_extended` use 6 healthy and 11 ccRCC
   samples: the 12 original samples plus 5 batch2 ccRCC samples (Genome Centre BAM).
   Same frozen models and code; the 12 original samples keep their bootstrap draws.
   Length-matching targets are recomputed from the 17 samples. The coordinate
@@ -164,6 +165,11 @@ column of `NOTEBOOK_PROVENANCE.tsv`:
   repository's per-panel notebooks (`kidney_zeroshot`,
   `kidney_zeroshot_leaf1_vs_binning_auc`, `cfdna_ichorcna_genomewide`) then read the
   17-sample data. Batch2 IDs in the prediction table are `KIDNEY_07`-`KIDNEY_11`.
+  `cfdna_kidney_zeroshot_auc_extended` (2026-12-08) is the 17-sample run of
+  `src/cfdna/kidney_batch2/plot_bar_extended17.py` (batch-2 BEDs as first delivered):
+  same models, protocol and drawing; Cristiano 5-fold AUCs unchanged; the published
+  100k MIL reference line is 0.848 on the 17 samples (0.833 on the original 12) and its
+  AUC is no longer printed in the legend. The 12-sample table is replaced.
 
 * `cfdna_kidney_coordinate_baselines_depth` -- Supp. Fig. X, redrawn from the
   bootstrap run's `condition_metrics.csv` (per-bag AUCs, the lines) and
