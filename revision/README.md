@@ -65,7 +65,7 @@ scATAC (`scatac/notebook/`):
 | `scatac_gse129785_validation.ipynb` | `scatac_gse129785_umap_panel_by_celltype_main`, `scatac_gse129785_scib_summary_main` (main-figure size); `scatac_gse129785_umap_scib_combined_main` (UMAP a over scIB b in one figure) |
 | `scatac_ccre_fragment_ablation.ipynb` | `scatac_ccre_fragment_ablation` |
 | `scatac_hybrid_emb_bin.ipynb` | `scatac_hybrid_emb_bin_auc` (30 and 10 kb) |
-| `supp_scatac_embedding_vs_binning_resolution.ipynb` | `scatac_embedding_vs_binning_resolution` (Supp. Fig. 4, revised; 30 and 10 kb) |
+| `supp_scatac_embedding_vs_binning_resolution.ipynb` | `scatac_embedding_vs_binning_resolution` (Supp. Fig. 4, revised; 30 and 10 kb); `scatac_embedding_vs_binning_hybrid_combined` (that figure as a-b over `scatac_hybrid_emb_bin_auc` as c-d, one 5.2 in square 2x2) |
 | `scatac_motif_fire_vs_homer.ipynb` | `scatac_motif_fire_vs_homer` |
 | `scatac_dnalm_baselines.ipynb` | `scatac_dnalm_delta_auc`: LEAF-1 vs external DNA LMs on 1,000 atlas cells (k-mer rows in the TSV, not drawn), biosample-grouped CV; cell-level CV in the TSV only (3.M5 Supp. Fig.; Ali's figure). Its two panels also as separate files: `scatac_dnalm_grouped_cv_mean_auc` and `scatac_dnalm_grouped_cv_delta_auc` (ED Fig. 1b/1c) |
 
