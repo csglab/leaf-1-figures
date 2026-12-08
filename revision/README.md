@@ -67,7 +67,7 @@ scATAC (`scatac/notebook/`):
 | `scatac_hybrid_emb_bin.ipynb` | `scatac_hybrid_emb_bin_auc` (30 and 10 kb) |
 | `supp_scatac_embedding_vs_binning_resolution.ipynb` | `scatac_embedding_vs_binning_resolution` (Supp. Fig. 4, revised; 30 and 10 kb) |
 | `scatac_motif_fire_vs_homer.ipynb` | `scatac_motif_fire_vs_homer` |
-| `scatac_dnalm_baselines.ipynb` | `scatac_dnalm_delta_auc`: LEAF-1 vs external DNA LMs on 1,000 atlas cells (k-mer rows in the TSV, not drawn), biosample-grouped vs cell-level CV (3.M5 Supp. Fig.; Ali's figure) |
+| `scatac_dnalm_baselines.ipynb` | `scatac_dnalm_delta_auc`: LEAF-1 vs external DNA LMs on 1,000 atlas cells (k-mer rows in the TSV, not drawn), biosample-grouped CV; cell-level CV in the TSV only (3.M5 Supp. Fig.; Ali's figure). Its two panels also as separate files: `scatac_dnalm_grouped_cv_mean_auc` and `scatac_dnalm_grouped_cv_delta_auc` (ED Fig. 1b/1c) |
 
 TCGA (`tcga/notebook/`):
 
