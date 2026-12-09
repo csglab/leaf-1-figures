@@ -1,6 +1,6 @@
 tag	title	asw_celltype
-ext_prob_retrained_cell	LEAF-1	0.5640057627767046
-gse_prob_snapregions_cell	LEAF-1, SnapATAC regions	0.5642250564240774
+gse_leaf1	LEAF-1	0.5640057627767046
+gse_leaf1_snapregions	LEAF-1, SnapATAC regions	0.5642250564240774
 gse_bin30kb_norm	Coordinate bins 30kb, log1p + z-score	0.3842760117275567
 gse_bin10kb_norm	Coordinate bins 10kb, log1p + z-score	0.3416667036164305
 gse_snapdonor-mnc	SnapATAC 5 kb + MNC (Zhang et al.)	0.48471517672985664
