@@ -47,7 +47,7 @@ source-data `<stem>.tsv` in `<modality>/output/`; its notebook is
 | Fig. 2h | `scatac_gse129785_scib_summary_main` | `scatac_gse129785_validation` |
 | Fig. 4b | `cfdna_binning_taskspecific_main` | `cfdna_taskspecific_benchmark` |
 | Fig. 4d | `cfdna_external_lm_model_size` | `cfdna_dnalm_baselines` |
-| Fig. 5d | `cfdna_fragment_subsampling_seeds` | `cfdna_fragment_subsampling_seeds` |
+| Fig. 5d | `cfdna_fragment_subsampling_seed42` | `cfdna_fragment_subsampling_seeds` |
 | Fig. 5h; Supp. Table 5 | `cfdna_nocristiano_auc_bars` | `cfdna_nocristiano_paired` |
 | Fig. 5i; Supp. Table 5 | `cfdna_nocristiano_delta_forest` | `cfdna_nocristiano_paired` |
 | Fig. 5j | `cfdna_loco_nocristiano_specific_vs_loco` | `cfdna_loco_nocristiano` |
@@ -82,10 +82,8 @@ source-data `<stem>.tsv` in `<modality>/output/`; its notebook is
 | Supp. Table 2 | `cfdna_fragment_efficiency_seeds_ci.tsv` | `cfdna_fragment_subsampling_seeds` |
 | Supp. Table 5 | `cfdna_nocristiano_auc_bars.tsv` (AUCs, 95% CIs), `cfdna_nocristiano_delta_forest.tsv` (sample counts, ΔAUC) | `cfdna_nocristiano_paired` |
 
-Also written, not in the manuscript: `cfdna_fragment_efficiency_seeds` (the
-4-seed version of Fig. 5e; the manuscript keeps the seed-42 panel) and the
-per-task subsampling tables `cfdna_subsampling_seeds_table.tsv` and
-`cfdna_subsampling_seeds_gains_all_baselines.tsv`.
+Also written, not in the manuscript: the per-task subsampling tables
+`cfdna_subsampling_seeds_table.tsv` and `cfdna_subsampling_seeds_gains_all_baselines.tsv`.
 
 Outputs were renamed on the way in: two of the original files had the same name
 and would have collided in a flat `output/`. `NOTEBOOK_PROVENANCE.tsv` records
