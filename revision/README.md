@@ -65,6 +65,7 @@ source-data `<stem>.tsv` in `<modality>/output/`; its notebook is
 | Extended Data Fig. 2d | `cfdna_epithelial_marker_percentiles` | `cfdna_epithelial_contribution` |
 | Extended Data Fig. 2e | `cfdna_epithelial_celltype_ora` | `cfdna_epithelial_contribution` |
 | Extended Data Fig. 3 | `cfdna_kidney_fragment_length_and_length_ablation` | `cfdna_kidney_fragment_length_and_length_ablation` |
+| Supp. Fig. 2 | `scatac_confusion_matrix` | `supp_scatac_confusion_matrix` |
 | Supp. Fig. 4 | `scatac_embedding_vs_binning_hybrid_combined` | `supp_scatac_embedding_vs_binning_resolution` |
 | Supp. Fig. 5 | `scatac_atlas_umap_scib_combined_supp` | `scatac_atlas_representation_comparison` |
 | Supp. Fig. 6 | `scatac_motif_fire_vs_homer` | `scatac_motif_fire_vs_homer` |
